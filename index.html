@@ -8064,8 +8064,12 @@ nav button{font-size:10px!important;padding-left:2px!important;padding-right:2px
 </script>
 <script>
 (function(){
-  var WEB_URL="https://sujithpvudayamangalam-oss.github.io/pudavanadu-panchagam-/";
+  var SHEET_URL="https://script.google.com/macros/s/AKfycbwAGBWPIiW1-bjEXlO6zm4hHfC04oSjQ8bZMLxkVzRrRXcpbj1QIOFspulZG_jko4dM/exec";
+  var WEB_URL="https://sujithpvudayamangalam-oss.github.io/pudavanadu-panchangam-web/";
   var APK_URL="https://github.com/sujithpvudayamangalam-oss/pudavanadu-panchagam-/releases/download/latest-apks/app-user-debug.apk";
+  var liveCount=0;
+  try{liveCount=parseInt(localStorage.getItem("pp_live_user_count")||"0",10)||0;}catch(e){}
+  function countBadgeText(){return "👥 "+(liveCount>0?liveCount+"+":"...")+" ഉപയോക്താക്കൾ (Users)";}
   var FEATURES=[
     "📅 ഉത്തരമലയാളം പഞ്ചാംഗം (നക്ഷത്രം, തിഥി, രാഹുകാലം, ദിവസവിശേഷങ്ങൾ)",
     "🔥 വയനാട്ടുകുലവൻ തെയ്യംകെട്ട് മഹോത്സവങ്ങൾ (തീയതികളും ലൊക്കേഷൻ മാപ്പും)",
@@ -8085,18 +8089,39 @@ nav button{font-size:10px!important;padding-left:2px!important;padding-right:2px
     +'</div>'
     +'<img src="icons/theeppantha-theyyam.png" alt="വയനാട്ടുകുലവൻ തെയ്യം" style="width:42px;height:42px;object-fit:contain">'
     +'</div>'
-    +'<div style="text-align:center;margin:10px 0">'
+    +'<div style="text-align:center;margin:10px 0;display:flex;flex-direction:column;align-items:center;gap:6px">'
     +'<span style="display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;background:linear-gradient(135deg,#065f46,#047857);border:1.2px solid #34d399;color:#ecfdf5;font-size:11px;font-weight:800;box-shadow:0 0 10px rgba(52,211,153,0.45)">✅ 100% Secure &amp; Auto-Updating</span>'
+    +'<span class="pp-live-users-badge" style="display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;background:linear-gradient(135deg,#78350f,#92400e);border:1.2px solid #fbbf24;color:#fef3c7;font-size:11px;font-weight:800">'+countBadgeText()+'</span>'
     +'</div>'
     +'<div style="display:flex;flex-direction:column;gap:5px;padding:10px;border-radius:12px;background:rgba(255,248,231,0.07);border:1px solid rgba(212,175,55,0.28);font-size:12px;font-weight:600;color:#fef3c7">'
     +FEATURES.map(function(f){return '<div style="line-height:1.4">'+f+'</div>';}).join("")
     +'</div>'
     +'<button type="button" onclick="ppSharePromoCard(this)" style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:11px 14px;border:1px solid #86efac;border-radius:12px;background:linear-gradient(135deg,#15803d,#166534);color:#fff;font-size:13.5px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(21,128,61,0.38)">📲 ആപ്പ് WhatsApp-ൽ ഷെയർ ചെയ്യുക (Share App)</button>'
     +'</div>';
+  function updateBadges(){
+    var txt=countBadgeText();
+    document.querySelectorAll(".pp-live-users-badge").forEach(function(el){el.textContent=txt;});
+  }
+  function syncLiveCount(){
+    fetch(SHEET_URL+"?action=admin&t="+Date.now(),{cache:"no-store",redirect:"follow"})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        var c=0;
+        if(d&&d.userStats){c=parseInt(d.userStats.total||d.userStats.totalUsers||d.userStats.activeWeek||d.userStats.activeToday||0,10)||0;}
+        if(!c&&d&&d.userStats&&Array.isArray(d.userStats.users))c=d.userStats.users.length;
+        if(!c&&d&&Array.isArray(d.users))c=d.users.length;
+        if(c>0){
+          liveCount=Math.max(liveCount,c);
+          try{localStorage.setItem("pp_live_user_count",String(liveCount));}catch(e){}
+          updateBadges();
+        }
+      }).catch(function(){});
+  }
   function mountPromo(){
     document.querySelectorAll(".pp-promo-slot").forEach(function(el){
       if(!el.getAttribute("data-promo-mounted")){el.innerHTML=CARD_HTML;el.setAttribute("data-promo-mounted","1");}
     });
+    syncLiveCount();
   }
   function rr(ctx,x,y,w,h,r){
     ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
@@ -8120,7 +8145,7 @@ nav button{font-size:10px!important;padding-left:2px!important;padding-right:2px
       tmp.font="700 30px sans-serif";
       var fLines=FEATURES.map(function(f){return wrap(tmp,f,cw-68);});
       var boxH=36;fLines.forEach(function(ls){boxH+=ls.length*44+16;});
-      var H=pad+140+86+boxH+120+pad;
+      var H=pad+140+156+boxH+120+pad;
       var cv=document.createElement("canvas");cv.width=W;cv.height=H;
       var ctx=cv.getContext("2d");
       var bg=ctx.createLinearGradient(0,0,W,H);
@@ -8135,21 +8160,28 @@ nav button{font-size:10px!important;padding-left:2px!important;padding-right:2px
       ctx.save();ctx.setLineDash([12,10]);ctx.strokeStyle="rgba(212,175,55,0.48)";ctx.lineWidth=3;
       ctx.beginPath();ctx.moveTo(pad,pad+134);ctx.lineTo(W-pad,pad+134);ctx.stroke();ctx.restore();
       // Trust badge
-      var bw=490,bh=56,bx=W/2-bw/2,by=pad+158;
+      var bw=490,bh=54,bx=W/2-bw/2,by=pad+156;
       var bbg=ctx.createLinearGradient(bx,by,bx+bw,by+bh);
       bbg.addColorStop(0,"#065f46");bbg.addColorStop(1,"#047857");
-      rr(ctx,bx,by,bw,bh,28);ctx.fillStyle=bbg;ctx.fill();
+      rr(ctx,bx,by,bw,bh,27);ctx.fillStyle=bbg;ctx.fill();
       ctx.strokeStyle="#34d399";ctx.lineWidth=3;ctx.stroke();
-      ctx.fillStyle="#ecfdf5";ctx.font="800 26px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.fillStyle="#ecfdf5";ctx.font="800 25px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
       ctx.fillText("✅ 100% Secure & Auto-Updating",W/2,by+bh/2+1);
+      // Live Users counter badge
+      var uw=490,uh=52,ux=W/2-uw/2,uy=by+bh+14;
+      var ubg=ctx.createLinearGradient(ux,uy,ux+uw,uy+uh);
+      ubg.addColorStop(0,"#78350f");ubg.addColorStop(1,"#92400e");
+      rr(ctx,ux,uy,uw,uh,26);ctx.fillStyle=ubg;ctx.fill();
+      ctx.strokeStyle="#fbbf24";ctx.lineWidth=3;ctx.stroke();
+      ctx.fillStyle="#fef3c7";ctx.font="800 25px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.fillText(countBadgeText(),W/2,uy+uh/2+1);
       // Features box
-      var fy=by+bh+30;
+      var fy=uy+uh+28;
       rr(ctx,pad,fy,cw,boxH,26);ctx.fillStyle="rgba(255,248,231,0.08)";ctx.fill();
       ctx.strokeStyle="rgba(212,175,55,0.35)";ctx.lineWidth=3;ctx.stroke();
       ctx.textAlign="left";ctx.textBaseline="top";ctx.fillStyle="#fef3c7";ctx.font="700 30px sans-serif";
       var ty=fy+26;
       fLines.forEach(function(ls){ls.forEach(function(ln){ctx.fillText(ln,pad+34,ty);ty+=44;});ty+=16;});
-      // Footer
       ctx.strokeStyle="rgba(212,175,55,0.35)";ctx.lineWidth=2;
       ctx.beginPath();ctx.moveTo(pad,H-pad-82);ctx.lineTo(W-pad,H-pad-82);ctx.stroke();
       ctx.textAlign="center";ctx.textBaseline="middle";
@@ -8161,7 +8193,8 @@ nav button{font-size:10px!important;padding-left:2px!important;padding-right:2px
   window.ppSharePromoCard=function(btn){
     var orig=btn.innerHTML;btn.disabled=true;btn.innerHTML="⏳ പ്രമോഷണൽ കാർഡ് തയ്യാറാക്കുന്നു...";
     var capText="🔥 *പുടവനാട് പഞ്ചാംഗം — സമ്പൂർണ്ണ ഉത്തരമലയാളം പഞ്ചാംഗം*\n"
-      +"✅ 100% Secure & Auto-Updating\n\n"
+      +"✅ 100% Secure & Auto-Updating\n"
+      +countBadgeText()+"\n\n"
       +"🌐 *Android & iPhone (Web App):*\n"+WEB_URL+"\n\n"
       +"📲 *Direct Android APK Download:*\n"+APK_URL;
     function done(){btn.disabled=false;btn.innerHTML=orig;}
