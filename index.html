@@ -8104,6 +8104,12 @@ nav button{font-size:10px!important;padding-left:2px!important;padding-right:2px
     +'<div style="display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:12px;background:rgba(255,248,231,0.07);border:1px solid rgba(212,175,55,0.28);font-size:11px;font-weight:400;font-style:normal;color:#fef3c7">'
     +FEATURES.map(function(f){return '<div style="line-height:1.45;font-weight:400;font-style:normal">'+f+'</div>';}).join("")
     +'</div>'
+    +'<div style="text-align:center;margin-top:10px">'
+    +'<span style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(15,23,42,0.55);border:1px solid rgba(212,175,55,0.45);color:#fef3c7;font-size:11px;font-weight:700">'
+    +'<svg viewBox="0 0 24 24" width="14" height="14" fill="#3DDC84" style="flex-shrink:0"><path d="M17.523 15.341a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5m-11.046 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5M17.9 10.67l1.56-2.7a.33.33 0 0 0-.12-.45.32.32 0 0 0-.44.12l-1.58 2.74a9.64 9.64 0 0 0-10.64 0L5.1 7.64a.32.32 0 0 0-.44-.12.33.33 0 0 0-.12.45l1.56 2.7A9.2 9.2 0 0 0 2 18.2h20a9.2 9.2 0 0 0-4.1-7.53"/></svg>'
+    +'<svg viewBox="0 0 24 24" width="13" height="13" fill="#f8fafc" style="flex-shrink:0"><path d="M16.365 12.66c-.015-2.065 1.685-3.06 1.762-3.108-.96-1.404-2.454-1.596-2.985-1.617-1.27-.129-2.478.748-3.122.748-.645 0-1.64-.73-2.695-.71-1.387.02-2.665.806-3.379 2.048-1.44 2.498-.368 6.197 1.036 8.224.686.992 1.503 2.106 2.576 2.066 1.034-.04 1.425-.669 2.675-.669 1.25 0 1.602.669 2.695.648 1.112-.02 1.816-1.011 2.496-2.006.787-1.15 1.111-2.263 1.13-2.32-.025-.01-2.164-.83-2.178-3.304M14.31 6.597c.57-.69.955-1.651.85-2.607-.822.033-1.816.548-2.405 1.238-.528.611-.99 1.59-.866 2.528.916.071 1.85-.466 2.421-1.159"/></svg>'
+    +'<span>Android &amp; iPhone-ൽ ഇൻസ്റ്റാൾ ചെയ്യാം</span>'
+    +'</span></div>'
     +'<button type="button" onclick="ppSharePromoCard(this)" style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:11px 14px;border:1px solid #86efac;border-radius:12px;background:linear-gradient(135deg,#15803d,#166534);color:#fff;font-size:13.5px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(21,128,61,0.38)">📲 ആപ്പ് WhatsApp-ൽ ഷെയർ ചെയ്യുക (Share App)</button>'
     +'</div>';
   function updateBadges(){
@@ -8191,10 +8197,24 @@ nav button{font-size:10px!important;padding-left:2px!important;padding-right:2px
       var ty=fy+24;
       fLines.forEach(function(ls){ls.forEach(function(ln){ctx.fillText(ln,pad+34,ty);ty+=36;});ty+=8;});
       ctx.strokeStyle="rgba(212,175,55,0.35)";ctx.lineWidth=2;
-      ctx.beginPath();ctx.moveTo(pad,H-pad-82);ctx.lineTo(W-pad,H-pad-82);ctx.stroke();
-      ctx.textAlign="center";ctx.textBaseline="middle";
-      ctx.fillStyle="#fde68a";ctx.font="800 28px sans-serif";
-      ctx.fillText("— സൗജന്യമായി ഇൻസ്റ്റാൾ ചെയ്യാം & ഷെയർ ചെയ്യാം —",W/2,H-pad-36);
+      ctx.beginPath();ctx.moveTo(pad,H-pad-88);ctx.lineTo(W-pad,H-pad-88);ctx.stroke();
+      // Android & iPhone install badge
+      var pw=570,ph=54,px=W/2-pw/2,py=H-pad-68;
+      rr(ctx,px,py,pw,ph,27);ctx.fillStyle="rgba(15,23,42,0.72)";ctx.fill();
+      ctx.strokeStyle="rgba(212,175,55,0.55)";ctx.lineWidth=2.5;ctx.stroke();
+      try{
+        ctx.save();ctx.translate(px+26,py+12);ctx.scale(1.25,1.25);
+        ctx.fillStyle="#3DDC84";
+        ctx.fill(new Path2D("M17.523 15.341a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5m-11.046 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5M17.9 10.67l1.56-2.7a.33.33 0 0 0-.12-.45.32.32 0 0 0-.44.12l-1.58 2.74a9.64 9.64 0 0 0-10.64 0L5.1 7.64a.32.32 0 0 0-.44-.12.33.33 0 0 0-.12.45l1.56 2.7A9.2 9.2 0 0 0 2 18.2h20a9.2 9.2 0 0 0-4.1-7.53"));
+        ctx.restore();
+        ctx.save();ctx.translate(px+62,py+12);ctx.scale(1.2,1.2);
+        ctx.fillStyle="#f8fafc";
+        ctx.fill(new Path2D("M16.365 12.66c-.015-2.065 1.685-3.06 1.762-3.108-.96-1.404-2.454-1.596-2.985-1.617-1.27-.129-2.478.748-3.122.748-.645 0-1.64-.73-2.695-.71-1.387.02-2.665.806-3.379 2.048-1.44 2.498-.368 6.197 1.036 8.224.686.992 1.503 2.106 2.576 2.066 1.034-.04 1.425-.669 2.675-.669 1.25 0 1.602.669 2.695.648 1.112-.02 1.816-1.011 2.496-2.006.787-1.15 1.111-2.263 1.13-2.32-.025-.01-2.164-.83-2.178-3.304M14.31 6.597c.57-.69.955-1.651.85-2.607-.822.033-1.816.548-2.405 1.238-.528.611-.99 1.59-.866 2.528.916.071 1.85-.466 2.421-1.159"));
+        ctx.restore();
+      }catch(e){}
+      ctx.textAlign="left";ctx.textBaseline="middle";
+      ctx.fillStyle="#fef3c7";ctx.font="700 25px sans-serif";
+      ctx.fillText("Android & iPhone-ൽ ഇൻസ്റ്റാൾ ചെയ്യാം",px+104,py+ph/2+1);
       cb(cv);
     }
   }
