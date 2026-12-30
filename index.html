@@ -8071,13 +8071,21 @@ nav button{font-size:10px!important;padding-left:2px!important;padding-right:2px
   try{liveCount=parseInt(localStorage.getItem("pp_live_user_count")||"0",10)||0;}catch(e){}
   function countBadgeText(){return "👥 "+(liveCount>0?liveCount+"+":"...")+" ഉപയോക്താക്കൾ (Users)";}
   var FEATURES=[
-    "📅 ഉത്തരമലയാളം പഞ്ചാംഗം (നക്ഷത്രം, തിഥി, രാഹുകാലം, ദിവസവിശേഷങ്ങൾ)",
-    "🔥 വയനാട്ടുകുലവൻ തെയ്യംകെട്ട് മഹോത്സവങ്ങൾ (തീയതികളും ലൊക്കേഷൻ മാപ്പും)",
-    "🥁 കളിയാട്ടം, ഉത്സവങ്ങൾ & മഹോത്സവങ്ങൾ",
-    "🌾 പുതിയൊടുക്കൽ (പുത്തരി) & സ്വരൂപ വിശേഷങ്ങൾ",
-    "🪔 ശുഭമുഹൂർത്തങ്ങൾ, ഭജന & ആധ്യാത്മിക വായന",
-    "✨ ...തുടങ്ങി 15-ലധികം സമ്പൂർണ്ണ വിഭാഗങ്ങൾ ഒരൊറ്റ ആപ്പിൽ!",
-    "📱 Android & iPhone (iOS) ഫോണുകളിൽ ഒറ്റ ക്ലിക്കിൽ ഇൻസ്റ്റാൾ ചെയ്യാം & തനിയെ അപ്‌ഡേറ്റ് ആകും (Auto-Update)!"
+    "• ഉത്തരമലയാളം പഞ്ചാംഗം",
+    "• കളിയാട്ടം (തെയ്യം)",
+    "• ക്ഷേത്ര മഹോത്സവം",
+    "• വയനാട്ടുകുലവൻ തെയ്യംകെട്ട്",
+    "• പുതിയൊടുക്കൽ & സ്വരൂപ വിശേഷങ്ങൾ",
+    "• മുഹൂർത്ത പരിശോധന",
+    "• അവധി ദിവസങ്ങൾ",
+    "• വേൾഡ് ടൈം",
+    "• വ്യക്തിഗത ഓർമ്മപ്പെടുത്തലുകൾ",
+    "• ഫ്ലാഷ് ന്യൂസ് & ലൈവ് വിഡ്ജറ്റ്",
+    "• സ്വർണ്ണം, ഗ്യാസ് & വിനിമയ നിരക്കുകൾ",
+    "• പ്രധാന ഫോൺ നമ്പറുകൾ",
+    "• പ്രാദേശിക സേവനങ്ങൾ",
+    "• പുതിയ വിവരങ്ങൾ നിർദ്ദേശിക്കാം (അഡ്മിൻ അംഗീകാരത്തോടെ)",
+    "...തുടങ്ങി 15-ലധികം സമ്പൂർണ്ണ വിഭാഗങ്ങൾ ഒരൊറ്റ ആപ്പിൽ!"
   ];
   var CARD_HTML=''
     +'<div style="margin:6px 0 14px;border-radius:18px;padding:14px;border:1.8px solid #d4af37;background:linear-gradient(155deg,#4a0e14 0%,#2d080c 55%,#1f0508 100%);box-shadow:0 8px 22px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,215,0,0.28);color:#fdf6e3;line-height:1.45">'
@@ -8093,8 +8101,8 @@ nav button{font-size:10px!important;padding-left:2px!important;padding-right:2px
     +'<span style="display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;background:linear-gradient(135deg,#065f46,#047857);border:1.2px solid #34d399;color:#ecfdf5;font-size:11px;font-weight:800;box-shadow:0 0 10px rgba(52,211,153,0.45)">✅ 100% Secure &amp; Auto-Updating</span>'
     +'<span class="pp-live-users-badge" style="display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;background:linear-gradient(135deg,#78350f,#92400e);border:1.2px solid #fbbf24;color:#fef3c7;font-size:11px;font-weight:800">'+countBadgeText()+'</span>'
     +'</div>'
-    +'<div style="display:flex;flex-direction:column;gap:5px;padding:10px;border-radius:12px;background:rgba(255,248,231,0.07);border:1px solid rgba(212,175,55,0.28);font-size:12px;font-weight:600;color:#fef3c7">'
-    +FEATURES.map(function(f){return '<div style="line-height:1.4">'+f+'</div>';}).join("")
+    +'<div style="display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:12px;background:rgba(255,248,231,0.07);border:1px solid rgba(212,175,55,0.28);font-size:11px;font-weight:400;font-style:normal;color:#fef3c7">'
+    +FEATURES.map(function(f){return '<div style="line-height:1.45;font-weight:400;font-style:normal">'+f+'</div>';}).join("")
     +'</div>'
     +'<button type="button" onclick="ppSharePromoCard(this)" style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:11px 14px;border:1px solid #86efac;border-radius:12px;background:linear-gradient(135deg,#15803d,#166534);color:#fff;font-size:13.5px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(21,128,61,0.38)">📲 ആപ്പ് WhatsApp-ൽ ഷെയർ ചെയ്യുക (Share App)</button>'
     +'</div>';
@@ -8142,9 +8150,9 @@ nav button{font-size:10px!important;padding-left:2px!important;padding-right:2px
     function render(){
       var W=1080,pad=56,cw=W-pad*2;
       var tmp=document.createElement("canvas").getContext("2d");
-      tmp.font="700 30px sans-serif";
+      tmp.font="400 24px sans-serif";
       var fLines=FEATURES.map(function(f){return wrap(tmp,f,cw-68);});
-      var boxH=36;fLines.forEach(function(ls){boxH+=ls.length*44+16;});
+      var boxH=40;fLines.forEach(function(ls){boxH+=ls.length*36+8;});
       var H=pad+140+156+boxH+120+pad;
       var cv=document.createElement("canvas");cv.width=W;cv.height=H;
       var ctx=cv.getContext("2d");
@@ -8179,9 +8187,9 @@ nav button{font-size:10px!important;padding-left:2px!important;padding-right:2px
       var fy=uy+uh+28;
       rr(ctx,pad,fy,cw,boxH,26);ctx.fillStyle="rgba(255,248,231,0.08)";ctx.fill();
       ctx.strokeStyle="rgba(212,175,55,0.35)";ctx.lineWidth=3;ctx.stroke();
-      ctx.textAlign="left";ctx.textBaseline="top";ctx.fillStyle="#fef3c7";ctx.font="700 30px sans-serif";
-      var ty=fy+26;
-      fLines.forEach(function(ls){ls.forEach(function(ln){ctx.fillText(ln,pad+34,ty);ty+=44;});ty+=16;});
+      ctx.textAlign="left";ctx.textBaseline="top";ctx.fillStyle="#fef3c7";ctx.font="400 24px sans-serif";
+      var ty=fy+24;
+      fLines.forEach(function(ls){ls.forEach(function(ln){ctx.fillText(ln,pad+34,ty);ty+=36;});ty+=8;});
       ctx.strokeStyle="rgba(212,175,55,0.35)";ctx.lineWidth=2;
       ctx.beginPath();ctx.moveTo(pad,H-pad-82);ctx.lineTo(W-pad,H-pad-82);ctx.stroke();
       ctx.textAlign="center";ctx.textBaseline="middle";
