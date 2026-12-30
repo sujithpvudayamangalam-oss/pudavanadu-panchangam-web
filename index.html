@@ -3355,7 +3355,7 @@ function dkListHtml(){
     );
     var locMap=(typeof PP_EVENT_LOCS==="object"&&PP_EVENT_LOCS)?PP_EVENT_LOCS:{};
     var savedLoc=String(locMap["DK_"+num]||locMap[dn]||locMap[e.n]||e.l||"").trim();
-    var mapUrl=savedLoc||("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(dn+", Kasaragod, Kerala"));
+    var mapUrl=savedLoc;
     return '<div style="position:relative;margin-bottom:16px;border-radius:16px;padding:14px 14px 12px;border:1.5px solid #c99d4a;background:linear-gradient(155deg,#fdf6e3 0%,#f5e6c8 48%,#ebd3a7 100%);box-shadow:0 6px 18px rgba(92,40,8,0.18),inset 0 1px 0 rgba(255,255,255,0.75);color:#3b1f0b;line-height:1.45">'
     +'<div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px dashed rgba(146,64,14,0.35)">'
     +'<img src="icons/emblem.png" alt="പുടവനാട് പഞ്ചാംഗം" style="width:36px;height:36px;object-fit:contain;border-radius:8px">'
@@ -3384,7 +3384,7 @@ function dkListHtml(){
     +'</div>'
     +'</div>'
     +'<div data-wa-hide="1" style="display:flex;gap:8px;margin-top:11px">'
-    +'<a href="'+escA(mapUrl)+'" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 12px;border-radius:10px;background:linear-gradient(135deg,#b45309,#92400e);color:#fff;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 3px 10px rgba(146,64,14,0.25)">📍 ലൊക്കേഷൻ</a>'
+    +(mapUrl?'<a href="'+escA(mapUrl)+'" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 12px;border-radius:10px;background:linear-gradient(135deg,#b45309,#92400e);color:#fff;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 3px 10px rgba(146,64,14,0.25)">📍 ലൊക്കേഷൻ</a>':'')
     +'<button type="button" data-dk-num="'+num+'" data-dk-loc="'+escA(mapUrl)+'" data-dk-n="'+escA(dn)+'" data-dk-ml="'+escA(e.ml||"")+'" data-dk-kz="'+escA(kz)+'" data-dk-d1="'+escA(e.d1||"")+'" data-dk-d2="'+escA(e.d2||"")+'" data-dk-d3="'+escA(e.d3||"")+'" data-wa-txt="'+waMsg+'" onclick="ppShareDaivamCard(this)" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border:0;border-radius:10px;background:linear-gradient(135deg,#15803d,#166534);color:#fff;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;box-shadow:0 3px 10px rgba(21,128,61,0.28)">📲 WhatsApp-ൽ ഷെയർ ചെയ്യുക</button>'
     +'</div></div>';
   }).join("");
