@@ -8119,7 +8119,7 @@ nav button{font-size:10px!important;padding-left:2px!important;padding-right:2px
       +'<button type="button" class="vy-btn vy-rm-btn'+(VY_RM?' on':'')+'" onclick="vyToggleReading()">'+(VY_RM?'👁️ റീഡിങ് മോഡ്: ON':'👁️ റീഡിങ് മോഡ്')+'</button>'
       +'</div></div>'
       +'<div class="vy-modal-in">'
-      +(st.image?'<img class="vy-modal-img" src="'+vyEsc(st.image)+'" alt="" style="width:100%;max-height:360px;object-fit:cover;border-radius:14px;margin-bottom:14px" onerror="this.style.display=\'none\'">':'')
+      +(st.image?'<img class="vy-modal-img" src="'+vyEsc(st.image)+'" alt="" style="width:100%;max-height:380px;object-fit:cover;object-position:top center;border-radius:14px;margin-bottom:14px" onerror="this.style.display=\'none\'">':'')
       +'<h2 style="margin:4px 0 14px;font-size:22px;line-height:1.4;font-weight:900;color:'+(VY_RM?'#2B2118':'#5D101D')+'">'+vyEsc(st.title||"തെയ്യം കഥകൾ")+'</h2>'
       +'<div class="vy-txt" style="font-size:'+fs+'px;line-height:1.95;font-weight:500">'+(paras||'<em>ഉള്ളടക്കം ലഭ്യമല്ല</em>')+'</div>'
       +'<div style="margin-top:22px;padding-top:14px;border-top:1px solid rgba(184,134,11,0.3);display:flex;justify-content:center">'
@@ -8163,7 +8163,12 @@ nav button{font-size:10px!important;padding-left:2px!important;padding-right:2px
     if(!VY_SECTION && !VY_CAT){
       var hub = vyBarHtml("vw=1;render()", "📖 വായന") + '<div class="vy-wrap">'
         +'<div class="vy-hub">'
-        +'<button type="button" class="vy-hub-card theyyam" style="grid-column:1/-1;background:linear-gradient(135deg,#5D101D 0%,#8B1A1A 60%,#B8860B 100%);color:#FFF8E7;border:1.5px solid #D4AF37" onclick="vyOpenSec(\'theyyam_stories\');window.vyLoadTheyyamStories&&window.vyLoadTheyyamStories()"><span class="vy-hub-ico">📖</span><div class="vy-hub-t" style="color:#FFF8E7">തെയ്യം കഥകൾ</div><div class="vy-hub-s" style="color:rgba(255,248,231,0.9)">തെയ്യങ്ങളുടെ ഐതിഹ്യങ്ങളും കഥകളും</div></button>'
+        +'<button type="button" class="vy-hub-card theyyam" style="grid-column:1/-1;padding:0;overflow:hidden;text-align:left;background:#5D101D;color:#FFF8E7;border:1.5px solid #D4AF37;border-radius:16px;box-shadow:0 6px 18px rgba(93,16,29,0.28);display:flex;flex-direction:column" onclick="vyOpenSec(\'theyyam_stories\');window.vyLoadTheyyamStories&&window.vyLoadTheyyamStories()">'
+        +'<img src="icons/theyyam-stories-card.jpg" alt="തെയ്യം കഥകൾ" style="width:100%;height:230px;object-fit:cover;object-position:top center;display:block;background:#2b090e">'
+        +'<div style="width:100%;padding:11px 14px;background:linear-gradient(135deg,#5D101D 0%,#8B1A1A 65%,#B8860B 100%);border-top:1.5px solid rgba(212,175,55,0.65);box-sizing:border-box">'
+        +'<div class="vy-hub-t" style="color:#FFF8E7;margin:0 0 2px;font-size:18px;font-weight:900;line-height:1.25">📖 തെയ്യം കഥകൾ</div>'
+        +'<div class="vy-hub-s" style="color:rgba(255,248,231,0.92);margin:0;font-size:12.5px;line-height:1.35">തെയ്യങ്ങളുടെ ഐതിഹ്യങ്ങളും കഥകളും</div>'
+        +'</div></button>'
         +'<button type="button" class="vy-hub-card news" onclick="vyOpenSec(\'news\')"><span class="vy-hub-ico">📰</span><div class="vy-hub-t">പത്രം</div><div class="vy-hub-s">മലയാളം പത്രങ്ങളും വാർത്തകളും</div></button>'
         +'<button type="button" class="vy-hub-card books" onclick="vyOpenSec(\'books\')"><span class="vy-hub-ico">📚</span><div class="vy-hub-t">ബുക്സ്</div><div class="vy-hub-s">മലയാളം പുസ്തകങ്ങളും വായനാ ശേഖരവും</div></button>'
         +'<button type="button" class="vy-hub-card spiritual" onclick="vyOpenSec(\'spiritual\')"><span class="vy-hub-ico">🕉️</span><div class="vy-hub-t">ആധ്യാത്മികം</div><div class="vy-hub-s">ലളിതാസഹസ്രനാമം, സ്തോത്രങ്ങൾ, കവചങ്ങൾ</div></button>'
@@ -8194,7 +8199,7 @@ nav button{font-size:10px!important;padding-left:2px!important;padding-right:2px
           var snip = String(st.story||"").replace(/\s+/g," ").trim();
           if(snip.length > 120) snip = snip.slice(0, 120) + "...";
           th += '<button type="button" onclick="window.vyOpenTheyyamStory('+idx+')" style="display:block;width:100%;text-align:left;padding:0;overflow:hidden;border-radius:16px;border:1.5px solid '+(VY_RM?'#d7c7ad':'rgba(184,134,11,0.35)')+';background:'+(VY_RM?'#F6EFE2':'var(--card,#fff)')+';box-shadow:0 4px 14px rgba(93,16,29,0.12);cursor:pointer">'
-            +(st.image?'<img src="'+vyEsc(st.image)+'" alt="" loading="lazy" style="width:100%;height:190px;object-fit:cover;display:block;background:#2b1517" onerror="this.style.display=\'none\'">':'')
+            +(st.image?'<img src="'+vyEsc(st.image)+'" alt="" loading="lazy" style="width:100%;height:210px;object-fit:cover;object-position:top center;display:block;background:#2b1517" onerror="this.style.display=\'none\'">':'')
             +'<div style="padding:13px 14px">'
             +'<div style="font-size:17px;font-weight:900;line-height:1.35;color:'+(VY_RM?'#2B2118':'#5D101D')+';margin-bottom:5px">'+vyEsc(st.title||'തെയ്യം കഥ')+'</div>'
             +(snip?'<div style="font-size:13.5px;line-height:1.55;color:'+(VY_RM?'#4a3a2a':'#5d4037')+'">'+vyEsc(snip)+'</div>':'')
