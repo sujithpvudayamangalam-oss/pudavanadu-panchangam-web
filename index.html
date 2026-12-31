@@ -3777,13 +3777,13 @@ function xsDrawList(){
     var tp=e.tp||e.festType||pickSw(/ഉത്സവത്തിന്റെ\s*തരം\s*:\s*([^|•\n]+)/)||((String(e.n||"")+" "+det).indexOf("പെരുങ്കളിയാട്ടം")>=0?"പെരുങ്കളിയാട്ടം":((det.indexOf("ക്ഷേത്ര മഹോത്സവം")>=0)?"ക്ഷേത്ര മഹോത്സവം":"കളിയാട്ടം മഹോത്സവം"));
     var swVal=e.sw||e.swaroopam||pickSw(/സ്വരൂപം\s*:\s*([^|•\n]+)/)||"";
     var catVal=e.cat||pickSw(/വിഭാഗം\s*:\s*([^|•\n]+)/)||"";
-    var pl=e.p||e.place||pickSw(/സ്ഥലം\s*:\s*([^|•\n]+)/)||"";
+    var pl=e.p||e.place||pickSw(/സ്ഥലം\s*:\s*([^|•\n]+)/)||pickSw(/കഴകം\s*:\s*([^|•\n]+)/)||pickSw(/കഴക\s*പരിധി\s*:\s*([^|•\n]+)/)||"";
     var midTxt=e.midEvent||pickSw(/മധ്യ\s*(?:തീയതി|ചടങ്ങ്|ദിവസത്തെ\s*ചടങ്ങ്)[^:]*:\s*([^|•\n]+)/)||"";
     var endTxt=e.endEvent||pickSw(/സമാപന\s*(?:തീയതി|ചടങ്ങ്)[^:]*:\s*([^|•\n]+)/)||"";
     var tyRaw=e.theyyams||pickSw(/തെയ്യങ്ങൾ(?:\s*\(\d+\))?\s*:\s*([^|•\n]+)/)||"";
     var tyList=Array.isArray(tyRaw)?tyRaw:(tyRaw?String(tyRaw).split(/[,،]/).map(function(x){return x.trim();}).filter(Boolean):[]);
     var extraParts=det.split(/\s*[|•\n]\s*/).map(function(s){return s.trim();}).filter(function(s){
-      return s&&!/^(ഉത്സവത്തിന്റെ\s*തരം|സ്വരൂപം|വിഭാഗം|സ്ഥലം|തെയ്യങ്ങൾ(?:\s*\(\d+\))?|മധ്യ|സമാപന|തീയതി|നിർദ്ദേശിച്ചത്|മൊബൈൽ|ഫോൺ)\s*:/i.test(s);
+      return s&&!/^(ഉത്സവത്തിന്റെ\s*തരം|സ്വരൂപം|വിഭാഗം|സ്ഥലം|തെയ്യങ്ങൾ(?:\s*\(\d+\))?|മധ്യ|സമാപന|തീയതി|നിർദ്ദേശിച്ചത്|മൊബൈൽ|ഫോൺ)\s*:/i.test(s)&&s!==String(e.n||"").trim();
     });
     var trTxt=(e.n||"")+(pl?" — "+pl:"");
     var ritHtml="";
