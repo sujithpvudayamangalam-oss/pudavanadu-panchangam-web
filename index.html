@@ -6737,12 +6737,14 @@ ppApplyApproved=function(rows){
     var st=String(r.status||r.Status||"").toLowerCase().trim();
     if(st&&st!=="approved")return;
     var tp=String(r.type||r.Type||r.section||r.Section||"").toLowerCase().trim();
+    var sh=String(r.sheet||r.Sheet||"").toLowerCase().trim();
     var sub=String(r.subType||r.SubType||r.subtype||"").toLowerCase().trim();
     var nm=String(r.name||r.Name||r.tharavad||r.Tharavad||"").trim();
     var det=String(r.details||r.Details||r.detail||r.Detail||r.place||r.Place||"").trim();
     var _dkAll=(tp+" "+sub+" "+det+" "+nm).toLowerCase();
     var isDK=(_dkAll.indexOf("തെയ്യംകെട്ട്")>=0||_dkAll.indexOf("തെയ്യകെട്ട്")>=0||_dkAll.indexOf("ദൈവംകെട്ട്")>=0||_dkAll.indexOf("theyyamkettu")>=0||_dkAll.indexOf("daivam")>=0);
     var isK=!isDK&&(tp==="kulavan"||tp.indexOf("കുലവൻ")>=0||sub.indexOf("puthi")>=0);
+    var isPuda=!isDK&&!isK&&(tp==="pudavanadu"||sh==="pudavanadu"||tp.indexOf("പുടവ")>=0||sh.indexOf("പുടവ")>=0);
     var m=+(r.month||r.Month||r.m||0),d=+(r.day||r.Day||r.d||0);
     var dTxt=String(r.dateText||r.DateText||r.date||r.Date||"").trim();
     var parsed=ppParseMlDates(dTxt);
@@ -6767,7 +6769,7 @@ ppApplyApproved=function(rows){
           if(window._ppDkKeys.indexOf(dkKey)<0)window._ppDkKeys.push(dkKey);
         }
       }
-    }else if(tp==="pudavanadu"){
+    }else if(isPuda){
       var k=(m-1)+"-"+d,txt=nm+(det?" ("+det+")":"");
       if(typeof TE!=="undefined"&&(!TE[k]||TE[k].indexOf(nm)<0)){
         TE[k]=TE[k]?TE[k]+", "+txt:txt;
