@@ -6664,6 +6664,20 @@ function ppSubmitFestDlg(){
 }
 function ppParseMlDates(txt){
   var s=String(txt||""),out=[];
+  // Match numeric ISO dates: YYYY-MM-DD or YYYY/MM/DD
+  var isoRe=/\b(20\d{2})[-\/](\d{1,2})[-\/](\d{1,2})\b/g,im;
+  while((im=isoRe.exec(s))!==null){
+    var imM=+im[2],imD=+im[3];
+    if(imM>=1&&imM<=12&&imD>=1&&imD<=31)out.push({m:imM,d:imD,y:+im[1]});
+  }
+  if(out.length)return out;
+  // Match numeric Indian dates: DD-MM-YYYY or DD/MM/YYYY
+  var dmyRe=/\b(\d{1,2})[-\/](\d{1,2})[-\/](20\d{2})\b/g,dm;
+  while((dm=dmyRe.exec(s))!==null){
+    var dmD=+dm[1],dmM=+dm[2];
+    if(dmM>=1&&dmM<=12&&dmD>=1&&dmD<=31)out.push({m:dmM,d:dmD,y:+dm[3]});
+  }
+  if(out.length)return out;
   var ms=[
     ["ജനുവരി",1],["january",1],["jan",1],
     ["ഫെബ്രുവരി",2],["february",2],["feb",2],
