@@ -4907,10 +4907,10 @@ function ppEnsureEditDlg(){
     +'<button type="button" onclick="ppCloseEditDlg()" style="border:0;background:transparent;font-size:18px;cursor:pointer;color:var(--muted,#666)">✕</button>'
     +'</div>'
     +'<div style="display:flex;flex-direction:column;gap:8px">'
-    +'<label style="font-size:12px;font-weight:700">പേര്<input id="ppe_name" type="text" style="width:100%;box-sizing:border-box;margin-top:3px;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#f9f9f9);color:var(--ink,#1a1a1a);font-size:13.5px"></label>'
-    +'<label style="font-size:12px;font-weight:700">ഫോൺ നമ്പർ<input id="ppe_phone" type="tel" style="width:100%;box-sizing:border-box;margin-top:3px;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#f9f9f9);color:var(--ink,#1a1a1a);font-size:13.5px"></label>'
-    +'<label style="font-size:12px;font-weight:700">സ്ഥലം / വിഭാഗം<input id="ppe_place" type="text" style="width:100%;box-sizing:border-box;margin-top:3px;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#f9f9f9);color:var(--ink,#1a1a1a);font-size:13.5px"></label>'
-    +'<label style="font-size:12px;font-weight:700">കൂടുതൽ വിവരം / ഇമെയിൽ (ഓപ്ഷണൽ)<input id="ppe_detail" type="text" style="width:100%;box-sizing:border-box;margin-top:3px;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#f9f9f9);color:var(--ink,#1a1a1a);font-size:13.5px"></label>'
+    +'<label style="font-size:12px;font-weight:700">പേര്<div style="display:flex;gap:5px;margin-top:3px;align-items:center"><input id="ppe_name" type="text" style="flex:1;min-width:0;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#f9f9f9);color:var(--ink,#1a1a1a);font-size:13.5px;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default"><button type="button" onclick="ppPasteInto(\'ppe_name\')" title="ഒട്ടിക്കുക (Paste)" style="flex-shrink:0;padding:8px 9px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--card,#fff);color:var(--ink,#1a1a1a);font-size:12px;font-weight:800;cursor:pointer">📋 Paste</button></div></label>'
+    +'<label style="font-size:12px;font-weight:700">ഫോൺ നമ്പർ<div style="display:flex;gap:5px;margin-top:3px;align-items:center"><input id="ppe_phone" type="tel" style="flex:1;min-width:0;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#f9f9f9);color:var(--ink,#1a1a1a);font-size:13.5px;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default"><button type="button" onclick="ppPasteInto(\'ppe_phone\')" title="ഒട്ടിക്കുക (Paste)" style="flex-shrink:0;padding:8px 9px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--card,#fff);color:var(--ink,#1a1a1a);font-size:12px;font-weight:800;cursor:pointer">📋 Paste</button></div></label>'
+    +'<label style="font-size:12px;font-weight:700">സ്ഥലം / വിഭാഗം<input id="ppe_place" type="text" style="width:100%;box-sizing:border-box;margin-top:3px;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#f9f9f9);color:var(--ink,#1a1a1a);font-size:13.5px;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default"></label>'
+    +'<label style="font-size:12px;font-weight:700">കൂടുതൽ വിവരം / ഇമെയിൽ (ഓപ്ഷണൽ)<input id="ppe_detail" type="text" style="width:100%;box-sizing:border-box;margin-top:3px;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#f9f9f9);color:var(--ink,#1a1a1a);font-size:13.5px;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default"></label>'
     +'<div id="ppe_msg" style="font-size:12px;min-height:16px;color:#b91c1c;line-height:1.4"></div>'
     +'<div style="display:flex;gap:8px;margin-top:4px">'
     +'<button type="button" onclick="ppCloseEditDlg()" style="flex:1;padding:9px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#f3f4f6);color:var(--ink,#1a1a1a);font-size:12.5px;font-weight:700;cursor:pointer">റദ്ദാക്കുക</button>'
@@ -4919,6 +4919,26 @@ function ppEnsureEditDlg(){
   d.addEventListener("click",function(ev){if(ev.target===d)ppCloseEditDlg()});
   document.body.appendChild(d);
   return d;
+}
+function ppPasteInto(id){
+  var el=$(id);if(!el)return;
+  function apply(txt){
+    if(txt==null||String(txt)==="")return;
+    el.value=String(txt).trim();
+    el.dispatchEvent(new Event("input",{bubbles:true}));
+    el.dispatchEvent(new Event("change",{bubbles:true}));
+    try{el.focus();}catch(e){}
+  }
+  if(navigator.clipboard&&typeof navigator.clipboard.readText==="function"){
+    navigator.clipboard.readText().then(function(t){
+      if(t)apply(t);
+      else{var m=$("ppe_msg");if(m){m.style.color="#b45309";m.textContent="ക്ലിപ്പ്ബോർഡിൽ പകർത്തിയ വിവരമൊന്നും കണ്ടെത്തിയില്ല.";}}
+    }).catch(function(){
+      try{el.focus();document.execCommand("paste");}catch(e){}
+    });
+  }else{
+    try{el.focus();document.execCommand("paste");}catch(e){}
+  }
 }
 function ppCloseEditDlg(){
   var d=$("pp_edit_dlg");
