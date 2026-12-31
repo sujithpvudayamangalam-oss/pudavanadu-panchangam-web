@@ -1,0 +1,26 @@
+{
+  "name": "പുടവനാട് പഞ്ചാംഗം",
+  "short_name": "പുടവനാട്",
+  "description": "പുടവനാട് പഞ്ചാംഗം — മലയാളം കലണ്ടർ, കുലവൻ തെയ്യംകെട്ട്, പുടവനാട് വിശേഷങ്ങൾ, തെയ്യം കഥകൾ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#5D101D",
+  "theme_color": "#5D101D",
+  "lang": "ml",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
