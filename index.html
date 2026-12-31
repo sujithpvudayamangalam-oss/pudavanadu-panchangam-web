@@ -3826,7 +3826,7 @@ function xsl(){
   var bk=!ADM?'':'<details style="margin:10px 0 0"><summary style="font-size:13.5px">💾 ബാക്കപ്പ് / ഷെയർ ചെയ്യുക</summary><div class="bx ed"><textarea id="xs_b" rows="3" readonly>'+esc(JSON.stringify(DATA.XS))+'</textarea><div class="mrow"><button class="cp" onclick="cpy($(\'xs_b\').value,this)">പകർത്തുക</button></div><textarea id="xs_bi" rows="2" placeholder="പകർത്തിയ JSON ഇവിടെ ഒട്ടിച്ച് ഇറക്കുമതി ചെയ്യുക" style="margin-top:6px"></textarea><div class="mrow"><button class="cp" onclick="xsBkImp()">ഇറക്കുമതി ചെയ്യുക</button></div><div id="xs_bm"></div></div></details>';
   var disc='<div class="xs-disc">കുറിപ്പ്: മലയാളം കലണ്ടർ പ്രകാരമാണ് തീയതികൾ നിശ്ചയിക്കുന്നത് എന്നതിനാൽ 1-2 ദിവസത്തെ വ്യത്യാസം വരാൻ സാധ്യതയുണ്ട്. യാത്രയ്ക്ക് മുൻപ് അതത് ക്ഷേത്ര കമ്മിറ്റികളുമായി സ്ഥിരീകരിക്കുക.</div>';
   $("xs").innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px">'
-      +'<h3 class="r" style="margin:0;font-size:15.5px;display:flex;align-items:center;gap:5px"><img src="icons/temple.png" alt="" style="width:20px;height:20px;object-fit:contain">ഇതര സ്വരൂപ വിശേഷങ്ങൾ</h3>'
+      +'<h3 class="r" style="margin:0;font-size:15.5px;display:flex;align-items:center;gap:5px"><img src="icons/temple.png" alt="" style="width:20px;height:20px;object-fit:contain">ഇതര സ്വരൂപം</h3>'
       +(ADM?'':addBtn)
     +'</div>'
     +'<div id="xs_msg"></div>'
