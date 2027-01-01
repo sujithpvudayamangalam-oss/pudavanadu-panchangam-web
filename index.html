@@ -8550,10 +8550,11 @@ nav button{font-size:10px!important;padding-left:2px!important;padding-right:2px
   function ppGetDeviceModel(){
     try{
       var ua = navigator.userAgent || "";
-      var m = ua.match(/Android\s+([\d.]+);\s*([^;\)]+)/i);
-      if(m) return (m[2].trim() + " (Android " + m[1] + ")").slice(0, 80);
-      return ua.slice(0, 80) || "Android";
-    }catch(e){ return "Android"; }
+      var isNative = !!(window.Capacitor && (typeof window.Capacitor.isNativePlatform === "function" ? window.Capacitor.isNativePlatform() : window.Capacitor.isNative));
+      if(/iPhone|iPad|iPod/i.test(ua) && !window.MSStream) return "iPhone (iOS)";
+      if(/Android/i.test(ua)) return isNative ? "Android App" : "Android Web";
+      return "Web / PC";
+    }catch(e){ return "Web / PC"; }
   }
 
   function ppSendHeartbeat(){
