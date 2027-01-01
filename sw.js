@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pudavanadu-panchangam-v2027-3';
+const CACHE_NAME = 'pudavanadu-panchangam-v2027-4';
 const CORE_ASSETS = [
   './',
   './index.html',
