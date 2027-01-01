@@ -5197,7 +5197,8 @@ function ppApplyApproved(rows){
         DATA.TE=DATA.TE||{};
         var pRng=parseDateRange(r,dtTxt);
         if(pRng){
-          var cleanPDet=pl&&nm.indexOf(pl)<0?(nm+" ("+pl+")"):nm;
+          var _nmN=nm.replace(/\s+/g," ").trim(),_plN=String(pl||"").replace(/\s+/g," ").trim();
+          var cleanPDet=_plN&&_plN!==_nmN&&_nmN.indexOf(_plN)<0?(nm+" ("+pl+")"):nm;
           var pMap=String(r.mapUrl||r.map||r.location||r.l||"").trim();
           if(!pMap&&det){var pum=det.match(/https?:\/\/[^\s|]+/i);if(pum)pMap=pum[0];}
           iterRangeDays(pRng.st,pRng.en,function(pm,pd){
