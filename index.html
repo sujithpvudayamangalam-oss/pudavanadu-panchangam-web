@@ -6803,7 +6803,7 @@ ppApplyApproved=function(rows){
         }
       }
     }else if(isPuda){
-      var k=(m-1)+"-"+d,txt=nm+(det?" ("+det+")":"");
+      var k=(m-1)+"-"+d,_nNorm=nm.replace(/\s+/g," ").trim(),_dNorm=det.replace(/\s+/g," ").trim(),txt=nm+(_dNorm&&_dNorm!==_nNorm?" ("+det+")":"");
       if(typeof TE!=="undefined"&&(!TE[k]||TE[k].indexOf(nm)<0)){
         TE[k]=TE[k]?TE[k]+", "+txt:txt;
       }
