@@ -3885,7 +3885,7 @@ setTimeout(spx,9000)})();
 var MY=[],MYI=-1,MYP=null,MYT=["ജന്മദിനം","ഗൃഹപ്രവേശം","വിവാഹം","മീറ്റിംഗ്","വിവാഹ വാർഷികം","ഉത്സവം","തെയ്യം","ചരമവാർഷികം","ശ്രാദ്ധം","മറ്റ്"];
 function myLoad(){try{MY=JSON.parse(localStorage.getItem("pp_my")||"[]")}catch(e){MY=[];MYOK=false}if(!Array.isArray(MY))MY=[];try{localStorage.setItem("pp_t","1");localStorage.removeItem("pp_t")}catch(e){MYOK=false}}
 var MYOK=true;
-function mySave(){if(!MYOK)return false;try{localStorage.setItem("pp_my",JSON.stringify(MY));widgetSync();return true}catch(e){MYOK=false;return false}}
+function mySave(){if(!MYOK)return false;try{localStorage.setItem("pp_my",JSON.stringify(MY));widgetSync();if(window.ppScheduleMyEventNotifs)window.ppScheduleMyEventNotifs();return true}catch(e){MYOK=false;return false}}
 myLoad();
 function myK(k){return MY.filter(function(e){return(e.m-1)+"-"+e.d===k})}
 function myObj(){var o={};MY.forEach(function(e){var k=(e.m-1)+"-"+e.d;o[k]=(o[k]?o[k]+", ":"")+e.t+": "+e.n});return o}
@@ -9092,6 +9092,137 @@ nav button{font-size:10px!important;padding-left:2px!important;padding-right:2px
   if(!dismissedToday){
     setTimeout(showModal, 1000);
   }
+})();
+</script>
+<script>
+(function(){
+  var BCAST_SEEN_KEY = "pp_seen_bcast_ids_v1";
+  var MY_NOTIF_IDS_KEY = "pp_my_notif_ids_v1";
+  var GRACE_MS = 5 * 60 * 1000;
+  var _bcastTimer = null;
+
+  function getLN(){
+    return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications) || null;
+  }
+  function getSeen(){
+    try{ var a = JSON.parse(localStorage.getItem(BCAST_SEEN_KEY) || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; }
+  }
+  function saveSeen(arr){
+    try{ localStorage.setItem(BCAST_SEEN_KEY, JSON.stringify(arr.slice(-300))); }catch(e){}
+  }
+  function fmtDMY(s){
+    return String(s || "").replace(/\b(20\d{2})-(\d{2})-(\d{2})\b/g, "$3-$2-$1");
+  }
+  function showTopBanner(title, body){
+    var ex = document.getElementById("ppNotifToast");
+    if(ex) ex.remove();
+    var el = document.createElement("div");
+    el.id = "ppNotifToast";
+    el.setAttribute("style","position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;z-index:99998;background:linear-gradient(135deg,#5D101D,#8B1A1A);color:#FFF8E7;border:1.5px solid #D4AF37;border-radius:14px;padding:12px 14px;box-shadow:0 10px 28px rgba(0,0,0,0.4);font-family:inherit;display:flex;align-items:flex-start;gap:10px");
+    el.innerHTML = '<div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:900;margin-bottom:2px">'+title+'</div><div style="font-size:12.5px;line-height:1.45;opacity:.95">'+body+'</div></div>'
+      + '<button type="button" aria-label="Close" style="border:0;background:transparent;color:#FFF8E7;font-size:18px;font-weight:900;cursor:pointer;line-height:1;padding:0 2px">✕</button>';
+    el.querySelector("button").onclick = function(){ el.remove(); };
+    document.body.appendChild(el);
+    setTimeout(function(){ if(el && el.parentNode) el.remove(); }, 9000);
+  }
+  function fireNotification(idNum, title, body){
+    var LN = getLN();
+    if(LN && typeof LN.schedule === "function"){
+      try{ LN.schedule({ notifications: [{ id: idNum, title: title, body: body, schedule: { at: new Date(Date.now() + 1200) } }] }).catch(function(){}); }catch(e){}
+    }
+    if(typeof Notification !== "undefined" && Notification.permission === "granted"){
+      try{ new Notification(title, { body: body, icon: "icons/icon-192.png" }); }catch(e){}
+    }
+    showTopBanner(title, body);
+  }
+
+  function ppCheckDelayedBroadcasts(){
+    var url = (typeof PP_SHEET_URL === "string" && PP_SHEET_URL)
+      ? PP_SHEET_URL
+      : "https://script.google.com/macros/s/AKfycbwAGBWPIiW1-bjEXlO6zm4hHfC04oSjQ8bZMLxkVzRrRXcpbj1QIOFspulZG_jko4dM/exec";
+    fetch(url + "?action=admin&t=" + Date.now(), { cache: "no-store" })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var list = [];
+        if(d && typeof d === "object"){
+          ["pudavanadu","swaroopam","kulavan","service","services"].forEach(function(k){
+            if(Array.isArray(d[k])) d[k].forEach(function(r){ list.push(r); });
+          });
+        }
+        var seen = getSeen();
+        var now = Date.now();
+        var nextWake = 0;
+        var changed = false;
+        list.forEach(function(r){
+          if(!r) return;
+          var st = String(r.status || r.Status || "").trim().toLowerCase();
+          if(st !== "approved") return;
+          var pubRaw = r.publishedAt || r.PublishedAt || r.ts || "";
+          if(!pubRaw) return;
+          var pubMs = Date.parse(pubRaw);
+          if(!pubMs || isNaN(pubMs)) return;
+          var elapsed = now - pubMs;
+          var nm = String(r.name || r.Name || r.title || "").trim();
+          var dt = fmtDMY(r.dateText || r.date || r.startDate || "");
+          if(!nm) return;
+          var uid = String(r.sheet || "") + "|" + String(r.row || "") + "|" + nm + "|" + dt;
+          if(seen.indexOf(uid) >= 0) return;
+          if(elapsed < GRACE_MS){
+            var wait = GRACE_MS - elapsed + 1000;
+            if(!nextWake || wait < nextWake) nextWake = wait;
+            return;
+          }
+          seen.push(uid);
+          changed = true;
+          var nid = 810000 + (Math.abs(uid.split("").reduce(function(a,c){return ((a<<5)-a)+c.charCodeAt(0);},0)) % 90000);
+          fireNotification(nid, "🔔 പുതിയ അറിയിപ്പ്", nm + (dt ? " (" + dt + ")" : ""));
+        });
+        if(changed) saveSeen(seen);
+        if(nextWake > 0){
+          clearTimeout(_bcastTimer);
+          _bcastTimer = setTimeout(ppCheckDelayedBroadcasts, Math.min(nextWake, 300000));
+        }
+      })
+      .catch(function(){});
+  }
+  window.ppCheckDelayedBroadcasts = ppCheckDelayedBroadcasts;
+
+  function ppScheduleMyEventNotifs(){
+    var LN = getLN();
+    if(!LN || typeof LN.schedule !== "function") return;
+    var oldIds = [];
+    try{ oldIds = JSON.parse(localStorage.getItem(MY_NOTIF_IDS_KEY) || "[]") || []; }catch(e){ oldIds = []; }
+    var doSched = function(){
+      var arr = (typeof MY !== "undefined" && Array.isArray(MY)) ? MY : [];
+      var now = Date.now();
+      var yr = new Date().getFullYear();
+      if(yr < 2027) yr = 2027;
+      var notifs = [];
+      var newIds = [];
+      arr.forEach(function(ev, i){
+        if(!ev || !ev.m || !ev.d || !ev.n) return;
+        var dt = new Date(yr, (+ev.m) - 1, +ev.d, 7, 0, 0, 0);
+        if(dt.getTime() <= now) return;
+        var id = 720001 + i;
+        newIds.push(id);
+        notifs.push({ id: id, title: "🔔 ഇന്ന് നിങ്ങളുടെ വിശേഷം", body: (ev.t ? ev.t + ": " : "") + String(ev.n), schedule: { at: dt } });
+      });
+      try{ localStorage.setItem(MY_NOTIF_IDS_KEY, JSON.stringify(newIds)); }catch(e){}
+      if(notifs.length){
+        try{ LN.schedule({ notifications: notifs }).catch(function(){}); }catch(e){}
+      }
+    };
+    if(oldIds.length && typeof LN.cancel === "function"){
+      try{ LN.cancel({ notifications: oldIds.map(function(id){ return { id: id }; }) }).then(doSched).catch(doSched); }catch(e){ doSched(); }
+    } else {
+      doSched();
+    }
+  }
+  window.ppScheduleMyEventNotifs = ppScheduleMyEventNotifs;
+
+  setTimeout(ppCheckDelayedBroadcasts, 4000);
+  setTimeout(ppScheduleMyEventNotifs, 3500);
+  setInterval(ppCheckDelayedBroadcasts, 120000);
 })();
 </script>
 </body></html>
