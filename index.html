@@ -6468,7 +6468,8 @@ function ppOpenEditFestival(btn){
     action:"Edit",type:tp,
     origName:btn.getAttribute("data-name")||"",
     origRow:btn.getAttribute("data-row")||"",
-    origSheet:btn.getAttribute("data-sheet")||(tp==="swaroopam"?"Swaroopam":(tp==="kulavan"?"kulavan":""))
+    origSheet:btn.getAttribute("data-sheet")||(tp==="swaroopam"?"Swaroopam":(tp==="kulavan"?"kulavan":"Pudavanadu")),
+    origStatus:btn.getAttribute("data-status")||"Approved"
   };
   ppSetFestMode(tp);
   var lbl=tp==="kulavan"?"കുലവൻ":(tp==="swaroopam"?"സ്വരൂപം":"പുടവനാട്ട് വിശേഷം");
@@ -6601,9 +6602,15 @@ function ppSubmitFestDlg(){
         return;
       }
       ph=pph;
+      if(PP_FEST_CTX.action==="Edit"&&isP){
+        payload.status=PP_FEST_CTX.origStatus||"Approved";
+        payload.sheet=PP_FEST_CTX.origSheet||"Pudavanadu";
+        if(PP_FEST_CTX.origRow)payload.row=PP_FEST_CTX.origRow;
+        payload.dateText=yr+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+      }
       var endM=+($("ppf_end_m")?$("ppf_end_m").value:0)||0;
       var endD=+($("ppf_end_d")?$("ppf_end_d").value:0)||0;
-      if(endM>=1&&endM<=12&&endD>=1&&endD<=31){
+      if(endM>=1&&endM<=12&&endD>=1&&endD<=31&&!(PP_FEST_CTX.action==="Edit"&&isP)){
         payload.dateText=d+" "+MN[m-1]+" - "+endD+" "+MN[endM-1];
       }
       var midD=($("ppf_mid_d")?$("ppf_mid_d").value:"").trim();
@@ -6652,6 +6659,18 @@ function ppSubmitFestDlg(){
     msg.textContent=ok?"🟢 ✅ വിവരങ്ങൾ വിജയകരമായി അയച്ചിരിക്കുന്നു! അഡ്മിൻ അപ്രൂവലിനായി സമർപ്പിച്ചു.":text;
     sub.disabled=false;
     if(ok){
+      if(isP&&typeof TE!=="undefined"&&payload.month&&payload.day){
+        var _tk=(payload.month-1)+"-"+payload.day;
+        var _tt=nm+(payload.details?" ("+payload.details+")":"");
+        if(!TE[_tk]||TE[_tk].indexOf(nm)<0){
+          TE[_tk]=TE[_tk]?TE[_tk]+", "+_tt:_tt;
+        }
+        try{if(typeof drawM==="function")drawM();}catch(e){}
+      }
+      try{if(typeof PP_SHEET_CACHE_KEY!=="undefined")localStorage.removeItem(PP_SHEET_CACHE_KEY);}catch(e){}
+      if(typeof ppSyncFromSheet==="function"){
+        setTimeout(function(){ ppSyncFromSheet(true); }, 600);
+      }
       if(typeof netToast==="function")netToast("🟢 ✅ വിവരങ്ങൾ വിജയകരമായി അയച്ചിരിക്കുന്നു!");
       setTimeout(function(){
         ppCloseFestDlg();
