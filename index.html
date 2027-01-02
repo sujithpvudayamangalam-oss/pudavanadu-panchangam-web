@@ -5169,8 +5169,9 @@ function ppApplyApproved(rows){
     var dtTxt=String(r.dateText||r.rawDate||r.date||r.Date||"").trim();
     if(!nm)return;
     var _subTxt=String(r.subType||r.SubType||"").toLowerCase();
+    var _isPudaRow=(secLow.indexOf("puda")>=0||sec.indexOf("പുടവ")>=0);
     var _dkHay=(sec+" "+_subTxt+" "+det+" "+nm).toLowerCase();
-    var _isDkRow=(_dkHay.indexOf("തെയ്യംകെട്ട്")>=0||_dkHay.indexOf("തെയ്യകെട്ട്")>=0||_dkHay.indexOf("ദൈവംകെട്ട്")>=0||_dkHay.indexOf("theyyamkettu")>=0||_dkHay.indexOf("daivam")>=0);
+    var _isDkRow=!_isPudaRow&&(_dkHay.indexOf("തെയ്യംകെട്ട്")>=0||_dkHay.indexOf("തെയ്യകെട്ട്")>=0||_dkHay.indexOf("ദൈവംകെട്ട്")>=0||_dkHay.indexOf("theyyamkettu")>=0||_dkHay.indexOf("daivam")>=0);
     if(_isDkRow)return;
     if(secLow.indexOf("kulav")>=0||sec.indexOf("കുലവ")>=0||secLow.indexOf("puthi")>=0||_subTxt.indexOf("puthi")>=0){
       if(typeof DATA!=="undefined"&&DATA&&Array.isArray(DATA.PU)){
