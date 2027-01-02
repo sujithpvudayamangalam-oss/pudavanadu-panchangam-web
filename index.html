@@ -6726,7 +6726,7 @@ function ppParseMlDates(txt){
   }
   return out;
 }
-var PP_BASE_TE=null,PP_BASE_PH=null;
+var PP_BASE_TE=null,PP_BASE_PH=null,PP_BASE_DK=null;
 function ppResetSheetEntries(){
   if(typeof TE!=="undefined"&&TE){
     if(!PP_BASE_TE){PP_BASE_TE=Object.assign({},TE)}
@@ -6750,8 +6750,11 @@ function ppResetSheetEntries(){
   if(typeof DK_LIST!=="undefined"&&Array.isArray(DK_LIST)){
     DK_LIST=DK_LIST.filter(function(x){return !(x&&x._ppSheet)});
   }
-  if(typeof window!=="undefined"&&window._ppDkKeys&&typeof DK!=="undefined"&&DK){
-    window._ppDkKeys.forEach(function(k){delete DK[k]});
+  if(typeof DK!=="undefined"&&DK){
+    if(!PP_BASE_DK){PP_BASE_DK=Object.assign({},DK)}
+    Object.keys(DK).forEach(function(k){delete DK[k]});
+  }
+  if(typeof window!=="undefined"&&window._ppDkKeys){
     window._ppDkKeys=[];
   }
   if(typeof SV_USER!=="undefined"&&Array.isArray(SV_USER)){
@@ -6825,6 +6828,9 @@ ppApplyApproved=function(rows){
   });
   if(typeof TE!=="undefined"&&TE&&PP_BASE_TE&&Object.keys(TE).length===0){
     Object.keys(PP_BASE_TE).forEach(function(k){TE[k]=PP_BASE_TE[k]});
+  }
+  if(typeof DK!=="undefined"&&DK&&PP_BASE_DK&&Object.keys(DK).length===0){
+    Object.keys(PP_BASE_DK).forEach(function(k){DK[k]=PP_BASE_DK[k]});
   }
   try{if(typeof drawM==="function")drawM()}catch(e){}
   try{if($("pu")&&typeof pul==="function")pul()}catch(e){}
